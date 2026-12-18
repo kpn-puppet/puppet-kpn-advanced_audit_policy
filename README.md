@@ -1,24 +1,41 @@
 # advanced_audit_policy
 
-#### Table of Contents
+[![Build Status](https://jenkins.tooling.kpn.org:8443/job/Github%20Organization/job/kpn-puppet-forge/job/puppet-kpn-advanced_audit_policy/job/master/1/badge/icon)](https://jenkins.tooling.kpn.org:8443/job/Github%20Organization/job/kpn-puppet-forge/job/puppet-kpn-advanced_audit_policy/job/master/1/)
 
-1. [Overview](#overview)
-2. [Module Description](#module-description)
-3. [Setup](#setup)
-    * [Setup requirements](#setup-requirements)
-    * [What advanced_audit_policy affects](#what-advanced_audit_policy-affects)
-    * [Beginning with advanced_audit_policy](#beginning-with-advanced_audit_policy)
-4. [Usage](#usage)
-    * [Parameters](#parameters)
-    * [Examples](#examples)
-5. [Reference](#reference)
-6. [Limitations](#limitations)
-7. [Development](#development)
+## Table of Contents
+
+- [advanced_audit_policy](#advanced_audit_policy)
+      - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Module Description](#module-description)
+  - [Setup](#setup)
+    - [Setup Requirements](#setup-requirements)
+    - [What advanced_audit_policy affects](#what-advanced_audit_policy-affects)
+    - [Beginning with advanced_audit_policy](#beginning-with-advanced_audit_policy)
+  - [Usage](#usage)
+    - [Parameters](#parameters)
+      - [policy (required)](#policy-required)
+      - [ensure](#ensure)
+      - [success](#success)
+      - [failure](#failure)
+    - [Examples](#examples)
+      - [Example: Setting  multiple auditing policies](#example-setting--multiple-auditing-policies)
+  - [Available Settings](#available-settings)
+    - [Windows 2008 R2 and higher](#windows-2008-r2-and-higher)
+      - [Windows 2012 R2 and higher](#windows-2012-r2-and-higher)
+      - [Windows 2016 and higher](#windows-2016-and-higher)
+  - [Reference](#reference)
+    - [Defined Types](#defined-types)
+    - [Provider](#provider)
+  - [Limitations](#limitations)
+  - [Development](#development)
 
 ## Overview
+
 This module sets and enforces the advanced auditing policies for windows.
 
 ## Module Description
+
 This module uses `auditpol.exe` to configure the advanced auditing policies on Windows. In addition all policies that are managed this way are stored in the `audit.csv` file  so that the local group policy will not overwrite these settings every couple of hours.
 
 ## Setup
@@ -26,13 +43,16 @@ This module uses `auditpol.exe` to configure the advanced auditing policies on W
 ### Setup Requirements
 
 This module requires:
-- [puppetlabs-stdlib](https://github.com/puppetlabs/puppetlabs-stdlib) (version requirement: >= 4.6.0 <5.0.0)
+
+- [puppetlabs-stdlib](https://github.tooling.kpn.org/kpn-puppet-forge/puppet-puppetlabs-stdlib) (version requirement: >= 4.6.0 <5.0.0)
 
 ### What advanced_audit_policy affects
+
 - Advanced auditing policies.
 - `C:\Windows\system32\GroupPolicy\Machine\Microsoft\Windows NT\Audit`; the file in which windows group policy stores these policies.
 
 ### Beginning with advanced_audit_policy
+
 To start using advanced_audit_policy, include the defined type in your profile.
 Then configure the policies you want to set.
 
@@ -41,9 +61,11 @@ Note: This module can also remove unmanaged audit policies within this file. Whe
 ## Usage
 
 ### Parameters
+
 The advanced_audit_policy defined type accepts the following parameters:
 
 #### policy (required)
+
 Type: `String`
 
 Default: `$title`
@@ -53,6 +75,7 @@ Values: Any valid advanced auditing subcategory.
 Description: This String contains the auditing policy that will be managed with this module. Refer to the list of settings below.
 
 #### ensure
+
 Type: 'Enum'
 
 Default: `'present'`
@@ -62,6 +85,7 @@ Values: `'present'` or `'absent'`
 Description: Defines whether this subsetting should be absent or present in the advanced audit settings configuration csv.
 
 #### success
+
 Type: `Enum`
 
 Default: `'disable'`
@@ -69,6 +93,7 @@ Default: `'disable'`
 Description: Enables or disables the audit settings on success.
 
 #### failure
+
 Type: `Enum`
 
 Default: `'disable'`
@@ -78,6 +103,7 @@ Description: Enables or disables the audit settings on failure.
 ### Examples
 
 #### Example: Setting  multiple auditing policies
+
 ```puppet
   advanced_audit_policy {'Audit Logoff':
     ensure  => 'present',
@@ -168,7 +194,6 @@ This module can manages the following settings, future settings can be added to 
 - 'Audit Token Right Adjusted'
 - 'Audit PNP Activity'
 
-
 ## Reference
 
 ### Defined Types
@@ -180,23 +205,24 @@ This module can manages the following settings, future settings can be added to 
 - auditpolicy
 
 ## Limitations
+
 This is where you list OS compatibility, version compatibility, etc.
 
 This module works on:
-* Windows 2008 R2
-* Windows 2012 R2
-* Windows 2016
-* Windows 2019
-* Windows 2022
-* Windows 10
-* Windows 11
+
+- Windows 2016
+- Windows 2019
+- Windows 2022
+- Windows 2025
 
 ## Development
+
 You can contribute by submitting issues, providing feedback and joining the discussions.
 
-Go to: `https://github.com/kpn-puppet/puppet-kpn-advanced_audit_policy`
+Go to: https://github.com/kpn-puppet/puppet-kpn-advanced_audit_policy
 
 If you want to fix bugs, add new features etc:
+
 - Fork it
 - Create a feature branch ( git checkout -b my-new-feature )
 - Apply your changes and update rspec tests
@@ -204,4 +230,3 @@ If you want to fix bugs, add new features etc:
 - Commit your changes ( git commit -am 'Added some feature' )
 - Push to the branch ( git push origin my-new-feature )
 - Create new Pull Request
-

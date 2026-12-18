@@ -1,12 +1,12 @@
 {
   "name": "kpn-advanced_audit_policy",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "kpn",
   "summary": "Configures and enforces windows advanced auditing settings",
   "license": "proprietary",
-  "source": "https://github.com/kpn-puppet/puppet-kpn-advanced_audit_policy",
-  "project_page": "https://github.com/kpn-puppet/puppet-kpn-advanced_audit_policy",
-  "issues_url": "https://github.com/kpn-puppet/puppet-kpn-advanced_audit_policy/issues",
+  "source": "https://github.tooling.kpn.org/kpn-puppet-forge/puppet-kpn-advanced_audit_policy",
+  "project_page": "https://github.tooling.kpn.org/kpn-puppet-forge/puppet-kpn-advanced_audit_policy",
+  "issues_url": "https://github.tooling.kpn.org/kpn-puppet-forge/puppet-kpn-advanced_audit_policy/issues",
   "dependencies": [
     {
       "name": "puppetlabs/stdlib",
@@ -20,7 +20,8 @@
         "2012 R2",
         "2016",
         "2019",
-        "2022"
+        "2022",
+        "2025"
       ]
     }
   ],
@@ -34,5 +35,5 @@
     "windows",
     "auditing"
   ],
-  "pdk-version": "3.0.1"
+  "pdk-version": "3.4.0",
 }

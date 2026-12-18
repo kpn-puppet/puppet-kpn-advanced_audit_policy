@@ -1,8 +1,16 @@
-# Changelog for Advanced Audit Policy
+# Changelog for advanced audit policy
+
+2025-01-15 Release 2.1.0
+
+- Add support for Windows 2025
+
+2025-01-14
+
+- Update module to pe8 and pdk version to 3.4.0
 
 2024-04-25 Release 2.0.0
 
-- Convert to PDK
+- Conver to PDK
 
 2021-12-06 Release 1.2.1
 
@@ -26,7 +34,6 @@
 - release to Puppet Forge
 
 2018-03-07 Release 1.0.1
-
 Only fix metadata.json with real version
 
 2017-04-07 Release 1.0.0

@@ -8,6 +8,12 @@
 
 - Update module to pe8 and pdk version to 3.4.0
 
+Unreleased
+
+- Identify subcategories by GUID so policies apply on hosts with a non-English
+  system locale; read current state from `auditpol /backup`
+- Fail when two `audit_policy` resources manage the same subcategory GUID
+
 2024-04-25 Release 2.0.0
 
 - Conver to PDK

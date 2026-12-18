@@ -77,7 +77,7 @@ describe 'advanced_audit_policy class', unless: UNSUPPORTED_PLATFORMS.include?(f
         failure => 'enable',
       }
 
-      if $::operatingsystemmajrelease != '2008 R2' {
+      if $facts['os']['release']['major'] != '2008 R2' {
         advanced_audit_policy { 'test6':
           policy  => 'Audit Central Access Policy Staging',
           success => 'disable',
@@ -110,7 +110,7 @@ describe 'advanced_audit_policy class', unless: UNSUPPORTED_PLATFORMS.include?(f
       its(:stdout) { is_expected.to match %r{,System,Security Group Management,{0CCE9237-69AE-11D9-BED3-505054503030},Success and Failure,} }
     end
 
-    if fact('operatingsystemmajrelease') != '2008 R2'
+    if fact('os.release.major') != '2008 R2'
       describe command('auditpol /get /subcategory:"Central Policy Staging" /r') do
         its(:stdout) { is_expected.to match %r{,System,Central Policy Staging,{0CCE9246-69AE-11D9-BED3-505054503030},No Auditing,} }
       end
@@ -124,7 +124,7 @@ describe 'advanced_audit_policy class', unless: UNSUPPORTED_PLATFORMS.include?(f
       its(:content) { is_expected.to match %r{,System,Audit Security Group Management,{0cce9237-69ae-11d9-bed3-505054503030},Success and Failure,,3} }
     end
 
-    if fact('operatingsystemmajrelease') != '2008 R2'
+    if fact('os.release.major') != '2008 R2'
       describe file('C:/Windows/System32/GroupPolicy/Machine/Microsoft/Windows NT/Audit/audit.csv') do
         its(:content) { is_expected.to match %r{,System,Audit Central Access Policy Staging,{0cce9246-69ae-11d9-bed3-505054503030},No Auditing,,0} }
       end

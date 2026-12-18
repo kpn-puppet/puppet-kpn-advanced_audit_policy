@@ -10,7 +10,7 @@ def clone_dependent_modules
         value
       end
     ref =
-      if value.is_a?(Hash) || value.key?('ref')
+      if value.is_a?(Hash) && value.key?('ref')
         value['ref']
       else
         'master'
